@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Now Playing">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Now Playing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Blurred album-art backdrop (two layers so we can crossfade between songs) -->
+  <div id="bg">
+    <div class="bg-layer" id="bgA"></div>
+    <div class="bg-layer" id="bgB"></div>
+    <div class="bg-shade"></div>
+  </div>
+
+  <!-- Setup: paste Spotify Client ID -->
+  <section id="setup" class="screen" hidden>
+    <div class="card">
+      <h1>Now Playing</h1>
+      <p class="muted">Connect your Spotify to see what you're listening to, big and full-screen.</p>
+      <ol class="steps">
+        <li>Open <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a> and create an app (choose "Web API").</li>
+        <li>Add this Redirect URI to the app:
+          <code id="redirectUri"></code>
+          <button class="small" id="copyRedirect" type="button">Copy</button>
+        </li>
+        <li>Paste the app's Client ID below.</li>
+      </ol>
+      <form id="setupForm">
+        <input id="clientId" placeholder="Spotify Client ID" autocomplete="off" spellcheck="false" required>
+        <button class="primary" type="submit">Connect Spotify</button>
+      </form>
+      <p class="error" id="setupError" hidden></p>
+    </div>
+  </section>
+
+  <!-- Player -->
+  <main id="player" class="screen" hidden>
+    <div class="art-wrap">
+      <img id="art" alt="" draggable="false">
+    </div>
+    <div class="info">
+      <div class="titles">
+        <div id="title" class="title">—</div>
+        <div id="artist" class="artist"></div>
+      </div>
+      <div class="progress">
+        <div class="bar"><div id="barFill" class="fill"></div></div>
+        <div class="times"><span id="elapsed">0:00</span><span id="remaining">-0:00</span></div>
+      </div>
+      <div class="controls">
+        <button id="prev" class="ctl" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><path d="M3 5h2.5v14H3zM12.5 12 21 18V6zM4.5 12 13 18V6z"/></svg>
+        </button>
+        <button id="play" class="ctl big" aria-label="Play/Pause">
+          <svg id="icoPlay" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+          <svg id="icoPause" viewBox="0 0 24 24" hidden><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+        </button>
+        <button id="next" class="ctl" aria-label="Next">
+          <svg viewBox="0 0 24 24"><path d="M18.5 5H21v14h-2.5zM11.5 12 3 18V6zM19.5 12 11 18V6z"/></svg>
+        </button>
+      </div>
+      <div id="device" class="device"></div>
+    </div>
+    <div id="idle" class="idle" hidden>
+      <div class="idle-title">Nothing playing</div>
+      <div class="muted">Start something on Spotify and it will show up here.</div>
+    </div>
+    <div class="toolbar">
+      <button id="fullscreen" class="tool" aria-label="Full screen" title="Full screen">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button id="logout" class="tool" aria-label="Disconnect" title="Disconnect Spotify">
+        <svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <div id="toast" class="toast" hidden></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
